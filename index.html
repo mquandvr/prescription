@@ -3,12 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Đơn Thuốc">
     <meta name="description" content="Ứng dụng tạo đơn thuốc điện tử - Điền thông tin và xuất file PDF chuyên nghiệp">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' http://tauri.localhost https://tauri.localhost; script-src 'self' 'unsafe-inline' http://tauri.localhost https://tauri.localhost; style-src 'self' 'unsafe-inline' http://tauri.localhost https://tauri.localhost https://fonts.googleapis.com; font-src 'self' http://tauri.localhost https://tauri.localhost https://fonts.gstatic.com; connect-src 'self' http://ipc.localhost https://ipc.localhost http://tauri.localhost https://tauri.localhost http://localhost:3726; img-src 'self' data: blob: http://tauri.localhost https://tauri.localhost; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' http://tauri.localhost https://tauri.localhost; script-src 'self' 'unsafe-inline' http://tauri.localhost https://tauri.localhost; style-src 'self' 'unsafe-inline' http://tauri.localhost https://tauri.localhost; font-src 'self' data: http://tauri.localhost https://tauri.localhost; connect-src 'self' blob: http://ipc.localhost https://ipc.localhost http://tauri.localhost https://tauri.localhost https://rxnav.nlm.nih.gov https://api.fda.gov; img-src 'self' data: blob: http://tauri.localhost https://tauri.localhost; object-src 'none'">
     <title>Electronic Prescription</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+    <link rel="apple-touch-icon" href="assets/logo.svg">
     <link rel="stylesheet" href="index.min.css">
     <link rel="stylesheet" href="print.css" media="print">
 </head>
@@ -31,6 +34,8 @@
     <rx-mobile-action-bar></rx-mobile-action-bar>
     <rx-history-modal></rx-history-modal>
     <rx-duplicate-modal></rx-duplicate-modal>
+    <rx-med-catalog-modal></rx-med-catalog-modal>
+    <rx-email-modal></rx-email-modal>
     <rx-prefs-drawer></rx-prefs-drawer>
     <rx-toast></rx-toast>
 
