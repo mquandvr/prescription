@@ -1,4 +1,4 @@
-/* print.css – fallback direct print using the unified HTML A4 template */
+/* print.css – 3-state print fallback using the unified HTML A4 template */
 
 @media screen {
     #print-overlay { display: none; }
@@ -12,12 +12,22 @@
 
     body {
         height: auto !important;
+        min-height: 0 !important;
         overflow: visible !important;
         background: #ffffff !important;
+        display: block !important;
     }
 
-    body > *:not(#print-overlay),
-    #seasonal-decor-layer {
+    .seasonal-bg-layer,
+    #seasonal-decor-layer,
+    .seasonal-ambient-layer,
+    .seasonal-section-accent {
+        display: none !important;
+    }
+
+    /* State 1: Dedicated #print-overlay (PrintExporter or beforeprint fallback) */
+    body.is-printing-overlay > *:not(#print-overlay),
+    body:has(#print-overlay) > *:not(#print-overlay) {
         display: none !important;
     }
 
@@ -32,9 +42,109 @@
         min-height: unset !important;
         box-shadow: none !important;
         margin: 0 !important;
+        transform: none !important;
     }
 
-    tr, .rx-bottom-grid {
+    /* State 2: Preview modal active without #print-overlay (e.g. CSS print emulation) */
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):has(#preview-panel.active) > rx-app-header,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):has(#preview-panel.active) > rx-mobile-action-bar,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):has(#preview-panel.active) > rx-history-modal,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):has(#preview-panel.active) > rx-duplicate-modal,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):has(#preview-panel.active) > rx-med-catalog-modal,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):has(#preview-panel.active) > rx-email-modal,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):has(#preview-panel.active) > rx-prefs-drawer,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):has(#preview-panel.active) > rx-confirm-dialog,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):has(#preview-panel.active) > rx-toast,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):has(#preview-panel.active) #form-panel,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):has(#preview-panel.active) .preview-toolbar,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):has(#preview-panel.active) .seasonal-bg-layer,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):has(#preview-panel.active) .seasonal-ambient-layer {
+        display: none !important;
+    }
+
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):has(#preview-panel.active) .main-content,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):has(#preview-panel.active) #preview-panel.active,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):has(#preview-panel.active) .preview-container,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):has(#preview-panel.active) .preview-scroll,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):has(#preview-panel.active) .prescription-preview,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):has(#preview-panel.active) .rx-sheet-frame {
+        position: static !important;
+        inset: auto !important;
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        border: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):has(#preview-panel.active) #preview-panel.active .rx-sheet-a4 {
+        width: 100% !important;
+        min-height: unset !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        transform: none !important;
+    }
+
+    /* State 3: Main clinical form fallback when neither #print-overlay nor #preview-panel.active is present */
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) rx-app-header,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) rx-mobile-action-bar,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) rx-preview-panel,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) rx-history-modal,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) rx-duplicate-modal,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) rx-med-catalog-modal,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) rx-email-modal,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) rx-prefs-drawer,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) rx-confirm-dialog,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) rx-toast,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) .seasonal-bg-layer,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) .seasonal-ambient-layer,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) .seasonal-section-accent,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) .btn,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) .date-picker-btn,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) .med-actions,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) .med-row-actions,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) .med-swipe-actions,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) .med-more-toggle,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) .med-clinical-slot,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) .med-calc-slot,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) .med-timing-chips,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) .med-name-mobile-btn {
+        display: none !important;
+    }
+
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) .med-name-desktop-wrap {
+        display: block !important;
+    }
+
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) .main-content,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) #form-panel,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) .workspace-grid,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) .workspace-side,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) .workspace-main,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) .form-section,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) .form-section.rx-sheet,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) #medication-list {
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        margin: 0 0 10px 0 !important;
+        box-shadow: none !important;
+    }
+
+    tr, .rx-bottom-grid, .med-row {
         break-inside: avoid;
         page-break-inside: avoid;
     }
