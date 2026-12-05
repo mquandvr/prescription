@@ -12,10 +12,39 @@
     <title>Đơn Thuốc Điện Tử</title>
     <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
     <link rel="apple-touch-icon" href="assets/logo.svg">
+    <link rel="preload" href="assets/fonts/be-vietnam-pro-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+    <script>try{var p=JSON.parse(localStorage.getItem('donthuoc_prefs_v1')||'{}');var cs=p.colorScheme||'auto';var dark=cs==='dark'||(cs==='auto'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches);if(dark)document.documentElement.dataset.bootScheme='dark';if(p.language==='en')document.documentElement.dataset.bootLang='en';}catch(e){}</script>
+    <style>
+        #app-boot-splash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#f7f4ec;color:#1b231e;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;transition:opacity 220ms cubic-bezier(.22,1,.36,1),visibility 220ms}
+        html[data-boot-scheme="dark"] #app-boot-splash{background:#101713;color:#e7efe9}
+        #app-boot-splash.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+        .boot-card{display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 28px;text-align:center;max-width:300px}
+        .boot-mark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(20,83,45,.08);border:1px solid rgba(20,83,45,.18);color:#14532d}
+        html[data-boot-scheme="dark"] .boot-mark{background:rgba(87,185,123,.14);border-color:rgba(87,185,123,.3);color:#7dd39d}
+        .boot-title{font-family:Georgia,"Times New Roman",serif;font-size:1.32rem;font-weight:600;letter-spacing:-.01em}
+        .boot-sub{font-size:.8rem;opacity:.72}
+        .boot-bar{width:148px;height:3px;border-radius:99px;background:rgba(20,83,45,.12);overflow:hidden}
+        html[data-boot-scheme="dark"] .boot-bar{background:rgba(255,255,255,.12)}
+        .boot-bar-fill{width:44%;height:100%;border-radius:99px;background:#14532d;animation:bootSlide 1.05s cubic-bezier(.4,0,.2,1) infinite}
+        html[data-boot-scheme="dark"] .boot-bar-fill{background:#57b97b}
+        @keyframes bootSlide{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+        @media (prefers-reduced-motion:reduce){.boot-bar-fill{animation:none;width:100%;opacity:.65}}
+    </style>
     <link rel="stylesheet" href="index.min.css">
     <link rel="stylesheet" href="print.css" media="print">
 </head>
 <body data-theme="warm-pine" data-layout-mode="split-left" data-density="balanced">
+    <div id="app-boot-splash" role="status" aria-live="polite">
+        <div class="boot-card">
+            <div class="boot-mark" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+            </div>
+            <div class="boot-title" id="boot-splash-title">Đơn Thuốc Điện Tử</div>
+            <div class="boot-sub" id="boot-splash-sub">Đang khởi tạo phòng khám…</div>
+            <div class="boot-bar" aria-hidden="true"><div class="boot-bar-fill"></div></div>
+        </div>
+    </div>
+    <script>try{if(document.documentElement.dataset.bootLang==='en'){document.getElementById('boot-splash-title').textContent='Electronic Prescription';document.getElementById('boot-splash-sub').textContent='Preparing workspace…';}}catch(e){}</script>
     <rx-app-header></rx-app-header>
 
     <main class="main-content">
