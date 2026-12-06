@@ -94,6 +94,11 @@
         transform: none !important;
     }
 
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):has(#preview-panel.active) #preview-panel.active .rx-sheet-a4:not(:last-child) {
+        break-after: page;
+        page-break-after: always;
+    }
+
     /* State 3: Main clinical form fallback when neither #print-overlay nor #preview-panel.active is present */
     body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) rx-app-header,
     body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) rx-mobile-action-bar,
@@ -145,7 +150,20 @@
         box-shadow: none !important;
     }
 
-    tr, .rx-bottom-grid, .med-row {
+    thead {
+        display: table-header-group;
+    }
+
+    .rx-patient-tbl, .rx-med-tbl {
+        table-layout: fixed !important;
+    }
+
+    .rx-sheet-a4, .rx-patient-tbl td, .rx-med-tbl td, .rx-notes-card, .rx-sig-col {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    tr, .rx-bottom-grid, .rx-closing-block, .rx-patient-tbl, .med-row {
         break-inside: avoid;
         page-break-inside: avoid;
     }
