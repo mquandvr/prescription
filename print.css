@@ -110,6 +110,7 @@
     body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) .seasonal-section-accent,
     body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) .btn,
     body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) .date-picker-btn,
+    body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) .date-cal-btn,
     body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) .med-actions,
     body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) .med-row-actions,
     body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) .med-swipe-actions,

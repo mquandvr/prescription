@@ -8,12 +8,12 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Đơn Thuốc">
     <meta name="description" content="Ứng dụng tạo đơn thuốc điện tử - Điền thông tin và xuất file PDF chuyên nghiệp">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' http://tauri.localhost https://tauri.localhost; script-src 'self' 'unsafe-inline' http://tauri.localhost https://tauri.localhost; style-src 'self' 'unsafe-inline' http://tauri.localhost https://tauri.localhost; font-src 'self' data: http://tauri.localhost https://tauri.localhost; connect-src 'self' blob: http://ipc.localhost https://ipc.localhost http://tauri.localhost https://tauri.localhost https://rxnav.nlm.nih.gov https://api.fda.gov; img-src 'self' data: blob: http://tauri.localhost https://tauri.localhost; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' http://tauri.localhost https://tauri.localhost; base-uri 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' http://tauri.localhost https://tauri.localhost; style-src 'self' 'unsafe-inline' http://tauri.localhost https://tauri.localhost; font-src 'self' data: http://tauri.localhost https://tauri.localhost; connect-src 'self' blob: http://ipc.localhost https://ipc.localhost http://tauri.localhost https://tauri.localhost https://rxnav.nlm.nih.gov https://api.fda.gov; img-src 'self' data: blob: http://tauri.localhost https://tauri.localhost; object-src 'none'">
     <title>Đơn Thuốc Điện Tử</title>
     <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
     <link rel="apple-touch-icon" href="assets/logo.svg">
-    <link rel="preload" href="assets/fonts/be-vietnam-pro-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
-    <script>try{var p=JSON.parse(localStorage.getItem('donthuoc_prefs_v1')||'{}');var cs=p.colorScheme||'auto';var dark=cs==='dark'||(cs==='auto'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches);if(dark)document.documentElement.dataset.bootScheme='dark';if(p.language==='en')document.documentElement.dataset.bootLang='en';}catch(e){}</script>
+    <link rel="preload" href="assets/fonts/be-vietnam-pro-400-vietnamese.woff2" as="font" type="font/woff2">
+    <script>try{var p=JSON.parse(localStorage.getItem('donthuoc_ui_prefs_v1')||'{}');var cs=(p&&p.layout&&p.layout.colorScheme)||'light';var dark=cs==='dark'||(cs==='auto'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches);if(dark)document.documentElement.dataset.bootScheme='dark';var lang=localStorage.getItem('lang')||(p&&p.language)||'vi';if(lang==='en')document.documentElement.dataset.bootLang='en';}catch(e){}</script>
     <style>
         #app-boot-splash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#f7f4ec;color:#1b231e;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;transition:opacity 220ms cubic-bezier(.22,1,.36,1),visibility 220ms}
         html[data-boot-scheme="dark"] #app-boot-splash{background:#101713;color:#e7efe9}

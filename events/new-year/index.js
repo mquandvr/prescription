@@ -10,8 +10,8 @@
             <line x1="16" y1="25.4" x2="16" y2="31.5" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/>
             <line x1="14" y1="25.6" x2="13.2" y2="30.2" stroke="#d97706" stroke-width="1" stroke-linecap="round"/>
             <line x1="18" y1="25.6" x2="18.8" y2="30.2" stroke="#d97706" stroke-width="1" stroke-linecap="round"/>
-        </svg>`;function n(){let s="M0,1.5",a="";for(let r=0;r<18;r++){let l=r*110,e=l+110/2,p=l+110;if(s+=` Q${e},6.5 ${p},1.5`,r>0&&(a+=`<circle cx="${l}" cy="2.2" r="1.4" fill="#d4a024" opacity="0.72"/>`),r%2===0){let o=r%4===0,u=o?"#991b1b":"#b45309",M=o?"#fca5a5":"#fde68a",L=o?"#f59e0b":"#fef08a";a+=`
-                <g class="ny-lantern ny-lantern-${o?"a":"b"}">
+        </svg>`;function n(){let o="M0,1.5",a="";for(let r=0;r<18;r++){let l=r*110,e=l+110/2,p=l+110;if(o+=` Q${e},6.5 ${p},1.5`,r>0&&(a+=`<circle cx="${l}" cy="2.2" r="1.4" fill="#d4a024" opacity="0.72"/>`),r%2===0){let s=r%4===0,u=s?"#991b1b":"#b45309",M=s?"#fca5a5":"#fde68a",L=s?"#f59e0b":"#fef08a";a+=`
+                <g class="ny-lantern ny-lantern-${s?"a":"b"}">
                     <line x1="${e}" y1="4.2" x2="${e}" y2="6.2" stroke="#b45309" stroke-width="0.75"/>
                     <circle class="ny-lantern-halo" cx="${e}" cy="10.0" r="5.8" fill="${M}"/>
                     <rect x="${e-2.4}" y="6.0" width="4.8" height="1.2" rx="0.5" fill="#d97706"/>
@@ -29,7 +29,7 @@
                     <circle cx="0" cy="0" r="1.05" fill="#991b1b"/>
                     <circle cx="0" cy="0" r="0.45" fill="#fef3c7"/>
                 </g>`}return`<svg viewBox="0 0 1980 19" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="${s}" fill="none" stroke="#c59b27" stroke-width="0.95" stroke-opacity="0.52"/>
+            <path d="${o}" fill="none" stroke="#c59b27" stroke-width="0.95" stroke-opacity="0.52"/>
             ${a}
         </svg>`}let k=`
         <svg viewBox="0 0 176 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -124,7 +124,7 @@
                     <circle cx="26.8" cy="16.5" r="1.2" fill="#eab308"/>
                 </g>
             </g>
-        </svg>`;function b(){return`
+        </svg>`;function g(){return`
             <svg class="ny-sec-trim-svg" viewBox="0 0 244 30" preserveAspectRatio="xMaxYMin meet" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <!-- Gilded traditional Vietnamese corner fretwork (hoa v\u0103n tri\u1EC7n g\xF3c) -->
                 <path d="M214 2.5 H241 V24 M222 5.5 H238 V17" stroke="#d4a63a" stroke-width="1" opacity="0.52" stroke-linecap="square"/>
@@ -186,4 +186,4 @@
                     <line x1="7.1" y1="15.0" x2="6.6" y2="19.6" stroke="#d97706" stroke-width="0.75" stroke-linecap="round"/>
                     <line x1="9.9" y1="15.0" x2="10.4" y2="19.6" stroke="#d97706" stroke-width="0.75" stroke-linecap="round"/>
                 </g>
-            </svg>`}function g(y){return y.map(([f,s,a,r,l])=>{let e=l==="mai"?"\u273F":l==="peach"?"\u2740":"\u2726";return`<span class="${`seasonal-particle ny-particle ny-${l}`}" style="left:${f}%;font-size:${r}px;animation-duration:${s}s;animation-delay:-${a}s">${e}</span>`}).join("")}let m='<img class="seasonal-sidebar-img" src="events/new-year/sidebar.png" alt="" loading="lazy">';function w(){return'<div class="seasonal-bg-photo ny-bg-photo"></div><div class="seasonal-bg-veil ny-bg-veil"></div>'}return Object.freeze({CREST_SVG:d,RUNNER_SVG:k,SIDEBAR_SCENE_SVG:m,buildGarlandSvg:n,buildSectionLanternHtml:b,buildDecorHtml:g,buildBackgroundHtml:w})})();var c=h,i=c.domIds,x;(x=window.SeasonalManager)==null||x.definePlugin({id:c.id,schedule:c.schedule,labels:c.labels,domIds:i,theme:c.theme,buildSlots(d,n){return{background:{id:i.bgLayer,className:"seasonal-bg-layer ny-bg-layer",html:t.buildBackgroundHtml()},ambient:{id:i.decorLayer,className:"seasonal-ambient-layer seasonal-ny-decor-layer",html:t.buildDecorHtml(c.particleSpecs)},logoBadge:{id:i.crest,className:"seasonal-ny-crest",html:t.CREST_SVG},headerGarland:{id:i.garland,className:"seasonal-header-garland seasonal-ny-garland",html:t.buildGarlandSvg()},headerRunner:{id:i.fireworks,className:"seasonal-runner-track seasonal-ny-fireworks",html:`<div class="seasonal-runner-actor seasonal-ny-runner">${t.RUNNER_SVG}</div>`},sectionAccent:{className:"seasonal-section-accent ny-section-accent",html:t.buildSectionLanternHtml()},greetingPill:{id:i.pill,className:"seasonal-pill",icon:"\u{1F3EE}",label:n},sidebarDecor:{id:"seasonal-sidebar-decor",className:"seasonal-sidebar-decor ny-sidebar-decor",html:t.SIDEBAR_SCENE_SVG}}}});})();
+            </svg>`}function b(y){return y.map(([f,o,a,r,l])=>{let e=l==="mai"?"\u273F":l==="peach"?"\u2740":"\u2726";return`<span class="${`seasonal-particle ny-particle ny-${l}`}" style="left:${f}%;font-size:${r}px;animation-duration:${o}s;animation-delay:-${a}s">${e}</span>`}).join("")}let m='<img class="seasonal-sidebar-img" src="events/new-year/sidebar.png" alt="" loading="lazy">';function w(){return'<div class="seasonal-bg-photo ny-bg-photo"></div><div class="seasonal-bg-veil ny-bg-veil"></div>'}return Object.freeze({CREST_SVG:d,RUNNER_SVG:k,SIDEBAR_SCENE_SVG:m,buildGarlandSvg:n,buildSectionLanternHtml:g,buildDecorHtml:b,buildBackgroundHtml:w})})();var c=h,i=c.domIds,x;(x=window.SeasonalManager)==null||x.definePlugin({id:c.id,schedule:c.schedule,labels:c.labels,domIds:i,theme:c.theme,buildSlots(d,n){return{background:{id:i.bgLayer,className:"seasonal-bg-layer ny-bg-layer",html:t.buildBackgroundHtml()},ambient:{id:i.decorLayer,className:"seasonal-ambient-layer seasonal-ny-decor-layer",html:t.buildDecorHtml(c.particleSpecs)},logoBadge:{id:i.crest,className:"seasonal-ny-crest",html:t.CREST_SVG},headerGarland:{id:i.garland,className:"seasonal-header-garland seasonal-ny-garland",html:t.buildGarlandSvg()},headerRunner:{id:i.fireworks,className:"seasonal-runner-track seasonal-ny-fireworks",html:`<div class="seasonal-runner-actor seasonal-ny-runner">${t.RUNNER_SVG}</div>`},sectionAccent:{className:"seasonal-section-accent ny-section-accent",html:t.buildSectionLanternHtml()},greetingPill:{id:i.pill,className:"seasonal-pill",icon:'<svg width="12" height="13" viewBox="0 0 14 15" fill="none" aria-hidden="true"><line x1="7" y1="0.8" x2="7" y2="2.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><rect x="4.6" y="2.6" width="4.8" height="1.5" rx="0.6" fill="currentColor"/><ellipse cx="7" cy="7.5" rx="4.5" ry="3.7" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.2"/><rect x="4.9" y="11" width="4.2" height="1.4" rx="0.5" fill="currentColor"/><line x1="7" y1="12.4" x2="7" y2="14.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>',label:n},sidebarDecor:{id:"seasonal-sidebar-decor",className:"seasonal-sidebar-decor ny-sidebar-decor",html:t.SIDEBAR_SCENE_SVG}}}});})();
