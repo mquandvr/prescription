@@ -1,25 +1,30 @@
 /* =====================================================
-   sw.js – Lightweight App-Shell Service Worker
-   Eliminates repeat cold-start network latency on iOS PWA / Web.
-   Never caches external clinical API calls (NIH RxNorm / openFDA).
+   sw.js – Cache-First PWA Service Worker
+   Prioritizes local cache for instant offline-first startup.
+   Never caches external clinical API calls (NIH RxNorm / openFDA)
+   or local /api/* endpoints.
    ===================================================== */
 'use strict';
 
-const CACHE_NAME = 'toathuoc-shell-v1';
+const CACHE_NAME = 'toathuoc-cache-v1-20e47c0e';
 const APP_SHELL = [
     './',
     './index.html',
+    './manifest.webmanifest',
     './config.js',
     './index.min.css',
     './bundle.min.js',
+    './print.css',
     './assets/logo.svg',
-    './assets/apple-touch-icon.png'
+    './assets/apple-touch-icon.png',
+    './assets/icon-192.png',
+    './assets/icon-512.png'
 ];
 
 self.addEventListener('install', event => {
     event.waitUntil(
         caches.open(CACHE_NAME)
-            .then(cache => cache.addAll(APP_SHELL))
+            .then(cache => Promise.allSettled(APP_SHELL.map(url => cache.add(url))))
             .catch(() => {})
             .then(() => self.skipWaiting())
     );
@@ -43,31 +48,27 @@ self.addEventListener('fetch', event => {
     if (url.origin !== self.location.origin) return;
     if (url.pathname.startsWith('/api/')) return;
 
-    // Cache-first for immutable-like fonts and static assets
-    if (url.pathname.includes('/assets/')) {
-        event.respondWith(
-            caches.match(req).then(cached => cached || fetch(req).then(res => {
-                if (res && res.ok) {
-                    const copy = res.clone();
-                    caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
-                }
-                return res;
-            }))
-        );
-        return;
-    }
+    const isNavigate = req.mode === 'navigate';
+    const matchPromise = isNavigate
+        ? caches.match(req, { ignoreSearch: true })
+        : caches.match(req);
 
-    // Stale-while-revalidate for app shell & lazy chunks
+    // Cache-First for all same-origin static assets, app shell, and lazy chunks
     event.respondWith(
-        caches.match(req).then(cached => {
-            const networkFetch = fetch(req).then(res => {
+        matchPromise.then(cached => {
+            if (cached) return cached;
+            return fetch(req).then(res => {
                 if (res && res.ok) {
                     const copy = res.clone();
                     caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
                 }
                 return res;
-            }).catch(() => cached);
-            return cached || networkFetch;
+            }).catch(err => {
+                if (isNavigate) {
+                    return caches.match('./index.html').then(idx => idx || caches.match('./'));
+                }
+                throw err;
+            });
         })
     );
 });

@@ -1,0 +1,35 @@
+{
+  "id": "./",
+  "name": "Đơn Thuốc Điện Tử",
+  "short_name": "Đơn Thuốc",
+  "description": "Ứng dụng kê đơn thuốc điện tử — hoạt động offline, xuất PDF/DOCX chuyên nghiệp",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "vi",
+  "dir": "ltr",
+  "background_color": "#f7f4ec",
+  "theme_color": "#14532d",
+  "categories": ["medical", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
