@@ -6,7 +6,7 @@
    ===================================================== */
 'use strict';
 
-const CACHE_NAME = 'toathuoc-cache-v1-20e47c0e';
+const CACHE_NAME = 'toathuoc-cache-v1-ae3eafe2';
 const APP_SHELL = [
     './',
     './index.html',
