@@ -1,5 +1,3 @@
-/* print.css – 3-state print fallback using the unified HTML A4 template */
-
 @media screen {
     #print-overlay { display: none; }
 }
@@ -25,7 +23,6 @@
         display: none !important;
     }
 
-    /* State 1: Dedicated #print-overlay (PrintExporter or beforeprint fallback) */
     body.is-printing-overlay > *:not(#print-overlay),
     body:has(#print-overlay) > *:not(#print-overlay) {
         display: none !important;
@@ -45,7 +42,6 @@
         transform: none !important;
     }
 
-    /* State 2: Preview modal active without #print-overlay (e.g. CSS print emulation) */
     body:not(.is-printing-overlay):not(:has(#print-overlay)):has(#preview-panel.active) > rx-app-header,
     body:not(.is-printing-overlay):not(:has(#print-overlay)):has(#preview-panel.active) > rx-mobile-action-bar,
     body:not(.is-printing-overlay):not(:has(#print-overlay)):has(#preview-panel.active) > rx-history-modal,
@@ -99,7 +95,6 @@
         page-break-after: always;
     }
 
-    /* State 3: Main clinical form fallback when neither #print-overlay nor #preview-panel.active is present */
     body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) rx-app-header,
     body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) rx-mobile-action-bar,
     body:not(.is-printing-overlay):not(:has(#print-overlay)):not(:has(#preview-panel.active)) rx-preview-panel,

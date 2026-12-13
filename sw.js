@@ -1,12 +1,6 @@
-/* =====================================================
-   sw.js – Cache-First PWA Service Worker
-   Prioritizes local cache for instant offline-first startup.
-   Never caches external clinical API calls (NIH RxNorm / openFDA)
-   or local /api/* endpoints.
-   ===================================================== */
 'use strict';
 
-const CACHE_NAME = 'toathuoc-cache-v1-ae3eafe2';
+const CACHE_NAME = 'toathuoc-cache-v1-763647ba';
 const APP_SHELL = [
     './',
     './index.html',
@@ -53,7 +47,6 @@ self.addEventListener('fetch', event => {
         ? caches.match(req, { ignoreSearch: true })
         : caches.match(req);
 
-    // Cache-First for all same-origin static assets, app shell, and lazy chunks
     event.respondWith(
         matchPromise.then(cached => {
             if (cached) return cached;
